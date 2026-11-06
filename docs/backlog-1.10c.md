@@ -8,6 +8,7 @@ These are future work candidates and verification limits. They do not authorize 
 |---|---|
 | Second Ctrl+C cannot escape hung TUI engine cleanup. High priority. | The first interrupt installs `SIG_IGN` until the operation scope unwinds. Preserve cleanup and signal restoration when reviewing alternatives. [Signal scope](../snug.py#L2199); `tests/test_tui_operation_cancel.py::test_second_ctrl_c_is_ignored_during_engine_cleanup` and `::test_second_real_sigint_cannot_interrupt_engine_staging_cleanup`. |
 | Optional 7z creation can have long gaps without activity updates. | Snug advances an item counter before each blocking py7zr write. No input-byte callback or heartbeat is provided here. Do not fabricate bytes or ETA. [Write loop](../snug_ext.py#L762). |
+| Unshortened very long member names slow TUI result-screen wrapping. | An in-memory `_PauseScreen.draw(80,24)` probe took about 0.37 seconds for 65,535 characters and 7.4 seconds for 1,048,576 characters. These are result-rendering measurements, not end-to-end archive timings. |
 | Update download activity is not displayed. | The download loop has no progress callback or renderer. Live download and cancellation remain unverified. Keep update policy separate from presentation. [Download loop](../snug_update.py#L447). |
 | Generic TUI errors still use backend wording. | Result pauses wrap and scroll, but ordinary errors print `_safe(exc)` rather than the CLI contextual formatter. Archive context and advice need a separate review. [TUI errors](../snug.py#L2809), [CLI formatter](../snug.py#L3403). |
 | Password controls for TUI list and info. | Both engine calls omit a password argument. Create, extract and test already have password flows. [List](../snug.py#L2748), [info](../snug.py#L2765). |
@@ -54,17 +55,17 @@ Preserve per-file transactions, fsync, staging, publication order and fresh path
 | Area | Verification limit |
 |---|---|
 | Linux beyond CI | Current Linux execution has not been checked locally. CI configuration alone does not prove a run passed. |
-| GitHub CI after the Python patch fixes | All seven jobs in [run 38387356834](https://github.com/yklucz/snug/actions/runs/38387356834) failed on the earlier code. The Linux arm64 runner was available and ran its tests. The D.3 fixes need a new green run on every configured job. Local macOS arm64 results do not verify either Linux architecture. [Workflow](../.github/workflows/tests.yml#L22). |
+| GitHub CI after the Python patch fixes | All seven jobs in [run 39015229646](https://github.com/yklucz/snug/actions/runs/39015229646) passed at release commit `071fd7d81cc91e9c957d04d297978bfd23088e11`: Linux x86_64 on Python 3.10 to 3.14, Linux arm64 on Python 3.14, and macOS arm64 on Python 3.14. [Workflow](../.github/workflows/tests.yml). |
 | TAR member enumeration and extended metadata | D.3 preserves standard library `tarfile` enumeration and its metadata buffering. A global-only PAX `size` field changes the reported logical size while member offsets still use the raw header size. That existing behavior needs separate review if it is changed. `tests/test_tar_stream_validation.py::test_global_only_pax_size_keeps_stdlib_raw_header_offsets`. |
 | Complete invalid-checksum TAR headers | A complete invalid-checksum header after a valid member can stop standard library enumeration and return the earlier members. A disposable reproduction matched `acf487c` and D.3. This existing tolerance remains outside the truncated-record fix. [Native inspection](../snug_core.py#L1831). |
 | Native terminal glyphs | Automated width and PTY checks do not establish physical font rendering, complex emoji width, cursor placement or flicker in Terminal.app and Ghostty. [Width model](../snug.py#L432); `tests/test_tui_progress.py::test_unicode_width_resize_and_throttle`. |
 | Physical disk-full and durability behavior | No disk-filling experiment was run. fsync remains best effort and suppresses OSError. This is a verification limit, not a demonstrated data-loss defect. [Sealing](../snug_core.py#L1284); `tests/test_transactional.py::test_best_effort_fsync_failure_does_not_discard_valid_payload`. |
-| Post-release updater path | The real v1.9.0 to v1.10.0 release update cannot be checked until the release exists. Offline tests do not establish live download, installation or rollback behavior. See [Updates](updates.md). |
+| Post-release updater path | `v1.10.0` is published. Live installation and rollback remain unverified; offline tests do not establish live download, installation or rollback behavior. See [Updates](updates.md). |
 
 
 ## 1.10D.6 pre-release review
 
-This review starts from `34f24e91e6a3d3a7511912b7d4c6a55e2b2f885c`. Findings below record D.6 and its D.7 follow-up. The release remains paused. The retained D.5 artifacts belong to the original commit and were left unchanged. A new release commit requires fresh sign-off and rebuilt artifacts.
+This review started from `34f24e91e6a3d3a7511912b7d4c6a55e2b2f885c`. Findings below record D.6 and its D.7 follow-up. `v1.10.0` was published on 2026-10-17 at `071fd7d81cc91e9c957d04d297978bfd23088e11`. The retained D.5 artifacts belong to the original review commit and are historical.
 
 ### Resolved SonarLint S3776 findings
 
@@ -83,7 +84,7 @@ The new helper `_skip_duplicate_item` scores 6. `NativeBackend._tar_add_regular_
 
 ### CodeQL alerts
 
-The latest Python analysis was `1964934367`, CodeQL 2.27.2, for the original commit. Its SARIF was fetched with `Accept: application/sarif+json`. Both alerts remain open and unchanged. Both use `py/clear-text-logging-sensitive-data`, with rule severity error and security severity high. Their message is: "This expression logs sensitive data (password) as clear text."
+The pre-release Python analysis was `1964934367`, CodeQL 2.27.2, for the original commit. Its SARIF was fetched with `Accept: application/sarif+json`. CodeQL [run 41248471746](https://github.com/yklucz/snug/actions/runs/41248471746) passed at the release commit. Alerts 1 and 2 were dismissed on 2026-10-19 with reason `mitigated` and comment `Fixed`; there are zero open code-scanning alerts. Both alerts use `py/clear-text-logging-sensitive-data`, with rule severity error and security severity high. Their message is: "This expression logs sensitive data (password) as clear text."
 
 | Alert | Analyzed source and sink | Verdict |
 |---|---|---|
@@ -92,15 +93,15 @@ The latest Python analysis was `1964934367`, CodeQL 2.27.2, for the original com
 
 The analyzed query revision is `a7057b836bf29767461026718b14d20790b9085f`. Its [sensitive-function model](https://github.com/github/codeql/blob/a7057b836bf29767461026718b14d20790b9085f/python/ql/lib/semmle/python/dataflow/new/SensitiveDataSources.qll#L66-L111) classifies call results by function name. Its [name heuristic](https://github.com/github/codeql/blob/a7057b836bf29767461026718b14d20790b9085f/shared/concepts/codeql/concepts/internal/SensitiveDataHeuristics.qll#L76-L79) matches password in those names. The local assignment can also be a modeled source. This model does not establish that the returned text contains a secret.
 
-Suggested dismissal comment for alert 1:
+Pre-release suggested dismissal comment for alert 1:
 
 > The reported source is `_menu_password_label(...)`, selected by CodeQL's sensitive-function-name heuristic. The helper returns only fixed set/none/unavailable status labels and uses the password solely in an is-not-None check. All reported create, extract and test paths carry those labels to `_select_menu_plain`, without the secret value. Secure prompt/file and backend-error canary checks confirm these paths do not print the password.
 
-Suggested dismissal comment for alert 2:
+Pre-release suggested dismissal comment for alert 2:
 
 > The reported source is `_cli_password_error(chain)`, assigned to `password_error`. Those names trigger CodeQL's password-name heuristic. The helper returns fixed recovery advice or None, never a password or raw exception. The reported sink prints that advice with archive/member context. ZIP/7z wrong/missing-password, prompt/file and closed-stderr canary checks found no secret on this path.
 
-No dismissal was submitted. An optional cosmetic change would rename the two helpers to `_menu_credential_label` and `_cli_credential_error`, and the local to `credential_error`. That would touch eight source lines. It was not implemented; another analysis would be needed to verify its effect. Passing a boolean alone would leave the sensitive function-name heuristic in place.
+No dismissal was submitted during this pre-release review; both alerts were later dismissed as recorded above. An optional cosmetic change would rename the two helpers to `_menu_credential_label` and `_cli_credential_error`, and the local to `credential_error`. That would touch eight source lines. It was not implemented; another analysis would be needed to verify its effect. Passing a boolean alone would leave the sensitive function-name heuristic in place.
 
 Before the fix, 270 real CLI, secure-prompt, closed-stderr and forced-libarchive cases across local Python 3.14.0 and downloaded 3.14.8 printed no canary password. Wrong/missing/correct passwords, password files, actual `--password` prompts, create/extract/test menus, encrypted ZIP, and data/header-encrypted 7z were covered. Forced libarchive probes also reported its unsupported 7z AES cases rather than claiming support.
 

@@ -8,6 +8,8 @@
 
 Snug remains a CLI and terminal TUI. Keep `create`, `extract`, `list`, `info`, `test`, `doctor`, `formats`, and `update` explicit, retain the no-argument terminal menu, and pass paths as argument values. Terminal-inserted paths need quoting appropriate to the caller's shell; they do not require desktop integration. Do not introduce graphical pickers, desktop launchers, file associations, implicit path commands, or command aliases.
 
+Development stops after 1.10 unless a security bug or scripted-use regression appears. Deferred ideas below are not scheduled work.
+
 ## Environment and checks
 
 Use Python 3.10 or newer and an isolated environment from the repository root. Install native libarchive as described in [Installation](installation.md), then install Python extras and run the checks:
@@ -49,7 +51,7 @@ Windows CI runs separately on `windows`. Review actual job results before claimi
 | `tests/` | Test suite and vendored archive fixtures |
 | `docs/` | User and developer documentation |
 
-This checkout declares version `1.10.0` in both package metadata and `snug_core.__version__`. Keep those values aligned with the CLI version and tests when preparing a release.
+Published release `v1.10.0` and this checkout declare version `1.10.0` in package metadata and `snug_core.__version__`.
 
 The flat module layout remains intentional for the current release: installers fetch those module filenames directly, and existing imports and the `snug = snug:main` entry point depend on them. `install.sh` and `runtime.sh` remain public at the root. Windows PowerShell scripts remain at the root of `windows`, with its raw installer URL pointing to that branch.
 
@@ -110,4 +112,4 @@ If format support changes, update the tests and provenance together. A new libar
 
 ## Reliability scope and deferred work
 
-The reliability implementation adds shared regular-file transactions, explicit extraction limits, unified inspection, `test`, `doctor`, `formats`, and terminal create/extract/test options. It preserves the updater and platform branch split. Shell completion, batch extraction redesign, archive editing, new formats, cloud/URL inputs, and desktop integration remain outside this phase. Prepare a `main` release after its shared implementation, docs, and supported-platform verification are complete. Windows ports and their verification belong to the separate `windows` branch.
+The published `v1.10.0` reliability implementation includes shared regular-file transactions, explicit extraction limits, unified inspection, `test`, `doctor`, `formats`, and terminal create/extract/test options. It preserves the updater and platform branch split. Shell completion, batch extraction redesign, archive editing, new formats, cloud/URL inputs, and desktop integration remain outside this phase. Windows ports and their verification belong to the separate `windows` branch.

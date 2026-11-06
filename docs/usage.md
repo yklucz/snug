@@ -18,7 +18,7 @@ snug formats --help
 snug update --help
 ```
 
-Run `snug` without arguments to open the terminal menu. Both stdin and stdout must be terminals. Otherwise Snug prints command help and exits with status 1. [snug.py:4143](../snug.py#L4143), [snug.py:2864](../snug.py#L2864).
+Run `snug` without arguments to open the terminal menu. Both stdin and stdout must be terminals. Otherwise Snug prints command help and exits with status 1. [`snug.main`](../snug.py), [`snug._launch_interactive`](../snug.py).
 
 Use explicit commands for scripts:
 
@@ -33,129 +33,129 @@ snug formats [--json]
 snug update [--check | --enable-checks | --disable-checks]
 ```
 
-Use the full command name. `snug PATH` and single-letter command aliases are invalid. `extract` accepts one archive; `create` accepts one or more sources. [snug.py:2900](../snug.py#L2900), [snug.py:2913](../snug.py#L2913), [snug.py:2929](../snug.py#L2929), [snug.py:2948](../snug.py#L2948), [snug.py:2965](../snug.py#L2965).
+Use the full command name. `snug PATH` and single-letter command aliases are invalid. `extract` accepts one archive; `create` accepts one or more sources. [`snug._build_parser`](../snug.py).
 
 ### Terminal layout
 
-Full layout needs at least 80 columns and 24 rows. Compact layout needs at least 40 columns and 10 rows. Smaller terminals show a too-small message and accept cancellation. Escape keeps its current back action, including clearing a picker filter first. Ctrl+C keeps the screen's cancellation or quit action. [snug.py:465](../snug.py#L465), [snug.py:125](../snug.py#L125), [snug.py:1101](../snug.py#L1101), [snug.py:114](../snug.py#L114).
+Full layout needs at least 80 columns and 24 rows. Compact layout needs at least 40 columns and 10 rows. Smaller terminals show a too-small message and accept cancellation. Escape keeps its current back action, including clearing a picker filter first. Ctrl+C keeps the screen's cancellation or quit action. [`snug._size_mode`](../snug.py), [`snug._run_screen`](../snug.py), [`snug._PickerScreen._handle_filter_or_action`](../snug.py), [`snug._read_screen_key`](../snug.py).
 
-Compact layout uses shorter hints and scrolls option lists around the selected row. It keeps action rows visible. Menu text is clipped to the available cells. [snug.py:541](../snug.py#L541), [snug.py:576](../snug.py#L576), [snug.py:593](../snug.py#L593), [snug.py:480](../snug.py#L480).
+Compact layout uses shorter hints and scrolls option lists around the selected row. It keeps action rows visible. Menu text is clipped to the available cells. [`snug._MenuScreen.draw`](../snug.py), [`snug._MenuScreen._compact_indices`](../snug.py), [`snug._MenuScreen.footer`](../snug.py), [`snug._draw_lines`](../snug.py).
 
-Result and error pauses wrap messages and shorten long paths in the middle. Up, Down, Page Up, Page Down, Home and End scroll the details. An overflow row shows the hidden line count and visible range. The key footer stays on screen. [snug.py:732](../snug.py#L732), [snug.py:753](../snug.py#L753), [snug.py:769](../snug.py#L769), [snug.py:777](../snug.py#L777).
+Result and error pauses wrap messages and shorten long paths in the middle. Up, Down, Page Up, Page Down, Home and End scroll the details. An overflow row shows the hidden line count and visible range. The key footer stays on screen. [`snug._tui_pause_lines`](../snug.py), [`snug._PauseScreen.draw`](../snug.py), [`snug._PauseScreen.footer`](../snug.py), [`snug._PauseScreen.handle`](../snug.py).
 
 ### Main menu and option menus
 
-The main menu offers creation, extraction, listing, information and integrity testing. Option menus use the same navigation. Single-key shortcuts activate immediately; they do not need Enter. [snug.py:2780](../snug.py#L2780), [snug.py:605](../snug.py#L605).
+The main menu offers creation, extraction, listing, information and integrity testing. Option menus use the same navigation. Single-key shortcuts activate immediately; they do not need Enter. [`snug._MENU_OPTIONS`](../snug.py), [`snug._MenuScreen.handle`](../snug.py).
 
 | Screen | Keys | Action | Code |
 |---|---|---|---|
-| Main or option menu | Up, Down | Move the selected row. | [snug.py:606](../snug.py#L606) |
-| Main or option menu | Enter, shown single-key shortcut | Activate the row or shortcut. | [snug.py:610](../snug.py#L610) |
-| Main menu | Escape, q, Q, 0 | Quit with status 0. | [snug.py:613](../snug.py#L613), [snug.py:2836](../snug.py#L2836) |
-| Main menu | Ctrl+C | Quit with status 130. | [snug.py:2834](../snug.py#L2834) |
-| Option menu | Escape, q, Q, Ctrl+C | Leave the menu. A shown b shortcut goes Back. | [snug.py:114](../snug.py#L114), [snug.py:613](../snug.py#L613), [snug.py:2061](../snug.py#L2061), [snug.py:2676](../snug.py#L2676) |
+| Main or option menu | Up, Down | Move the selected row. | [`snug._MenuScreen.handle`](../snug.py) |
+| Main or option menu | Enter, shown single-key shortcut | Activate the row or shortcut. | [`snug._MenuScreen.handle`](../snug.py) |
+| Main menu | Escape, q, Q, 0 | Quit with status 0. | [`snug._MenuScreen.handle`](../snug.py), [`snug._run_menu_choice`](../snug.py) |
+| Main menu | Ctrl+C | Quit with status 130. | [`snug._run_menu_choice`](../snug.py) |
+| Option menu | Escape, q, Q, Ctrl+C | Leave the menu. A shown b shortcut goes Back. | [`snug._read_screen_key`](../snug.py), [`snug._MenuScreen.handle`](../snug.py), [`snug._configure_create`](../snug.py), [`snug._configure_extract`](../snug.py) |
 
-Creation options show sources, output, installed writers, compression, password status and symlink policy. Extraction options show destination, members, overwrite, metadata, symlinks, stripping, password status and limits. Unsupported settings are marked unavailable. Password labels show only whether a password is set. [snug.py:1981](../snug.py#L1981), [snug.py:2602](../snug.py#L2602), [snug.py:1956](../snug.py#L1956).
+Creation options show sources, output, installed writers, compression, password status and symlink policy. Extraction options show destination, members, overwrite, metadata, symlinks, stripping, password status and limits. Unsupported settings are marked unavailable. Password labels show only whether a password is set. [`snug._CreateOptions.menu_options`](../snug.py), [`snug._ExtractOptions.menu_options`](../snug.py), [`snug._menu_password_label`](../snug.py).
 
-The TUI calls the same archive engine as the CLI. [snug.py:2243](../snug.py#L2243), [snug.py:2701](../snug.py#L2701), [snug.py:2731](../snug.py#L2731), [snug.py:3510](../snug.py#L3510), [snug.py:3543](../snug.py#L3543).
+The TUI calls the same archive engine as the CLI. [`snug._menu_create_archive`](../snug.py), [`snug._menu_extract`](../snug.py), [`snug._menu_test`](../snug.py), [`snug._cmd_create`](../snug.py), [`snug._cmd_extract`](../snug.py).
 
 ### Source picker and archive browser
 
-Creation opens a multi-select source picker. The archive path prompt opens a single-file browser with Tab. Cancelling that browser returns to the path prompt with its draft preserved. Choosing a file still checks that it is a file before continuing. [snug.py:2253](../snug.py#L2253), [snug.py:1788](../snug.py#L1788), [snug.py:1811](../snug.py#L1811), [snug.py:1818](../snug.py#L1818).
+Creation opens a multi-select source picker. The archive path prompt opens a single-file browser with Tab. Cancelling that browser returns to the path prompt with its draft preserved. Choosing a file still checks that it is a file before continuing. [`snug._menu_create`](../snug.py), [`snug._prompt_manual_archive_path`](../snug.py), [`snug._handle_manual_path`](../snug.py).
 
 | Screen | Keys | Action | Code |
 |---|---|---|---|
-| Either picker | Up, Down | Move through visible entries. | [snug.py:1121](../snug.py#L1121) |
-| Either picker | Enter, Right | Open the highlighted directory. Enter retries a failed directory read. | [snug.py:1080](../snug.py#L1080), [snug.py:1149](../snug.py#L1149) |
-| Either picker | Left | Go to the parent. The source picker stops at its starting directory; the archive browser can go above it. | [snug.py:1169](../snug.py#L1169) |
-| Source picker | Space | Toggle a mark on the highlighted entry. | [snug.py:1117](../snug.py#L1117), [snug.py:1184](../snug.py#L1184) |
-| Source picker | Tab | Accept the marked set. Stay if nothing is marked. | [snug.py:1078](../snug.py#L1078), [snug.py:1203](../snug.py#L1203) |
-| Source picker | Enter on a file | Accept the marked set if there are marks; otherwise accept the highlighted file. | [snug.py:1089](../snug.py#L1089), [snug.py:1203](../snug.py#L1203) |
-| Archive browser | Enter on a file, Tab | Choose one highlighted file. Space does not mark entries. | [snug.py:1196](../snug.py#L1196), [snug.py:1117](../snug.py#L1117) |
-| Either picker | /, printable text | Start a name filter. q and Q cancel when no filter is active; while filtering they are text. | [snug.py:1096](../snug.py#L1096), [snug.py:1131](../snug.py#L1131) |
-| Either picker | Backspace | Remove the last filter character. | [snug.py:1112](../snug.py#L1112) |
-| Either picker | Escape | Clear active filter text or empty filter mode first. A second Escape cancels. | [snug.py:1104](../snug.py#L1104) |
-| Either picker | Ctrl+C | Cancel immediately, even while filtering. | [snug.py:1244](../snug.py#L1244) |
+| Either picker | Up, Down | Move through visible entries. | [`snug._PickerScreen._handle_nav`](../snug.py) |
+| Either picker | Enter, Right | Open the highlighted directory. Enter retries a failed directory read. | [`snug._PickerScreen.handle`](../snug.py), [`snug._PickerScreen._enter`](../snug.py) |
+| Either picker | Left | Go to the parent. The source picker stops at its starting directory; the archive browser can go above it. | [`snug._PickerScreen._go_up`](../snug.py) |
+| Source picker | Space | Toggle a mark on the highlighted entry. | [`snug._PickerScreen._handle_filter_or_action`](../snug.py), [`snug._PickerScreen._toggle_mark`](../snug.py) |
+| Source picker | Tab | Accept the marked set. Stay if nothing is marked. | [`snug._PickerScreen.handle`](../snug.py), [`snug._PickerScreen._confirm`](../snug.py) |
+| Source picker | Enter on a file | Accept the marked set if there are marks; otherwise accept the highlighted file. | [`snug._PickerScreen.handle`](../snug.py), [`snug._PickerScreen._confirm`](../snug.py) |
+| Archive browser | Enter on a file, Tab | Choose one highlighted file. Space does not mark entries. | [`snug._PickerScreen._confirm`](../snug.py), [`snug._PickerScreen._handle_filter_or_action`](../snug.py) |
+| Either picker | /, printable text | Start a name filter. q and Q cancel when no filter is active; while filtering they are text. | [`snug._PickerScreen.handle`](../snug.py), [`snug._PickerScreen._handle_text`](../snug.py) |
+| Either picker | Backspace | Remove the last filter character. | [`snug._PickerScreen._handle_filter_or_action`](../snug.py) |
+| Either picker | Escape | Clear active filter text or empty filter mode first. A second Escape cancels. | [`snug._PickerScreen._handle_filter_or_action`](../snug.py) |
+| Either picker | Ctrl+C | Cancel immediately, even while filtering. | [`snug._select_sources_arrow`](../snug.py) |
 
-Marking a directory marks only that source entry, without marking each child. Creation still walks the selected directory. Directory symlinks listed in the picker are not opened. [snug.py:1184](../snug.py#L1184), [snug_core.py:957](../snug_core.py#L957), [snug.py:827](../snug.py#L827), [snug.py:1162](../snug.py#L1162).
+Marking a directory marks only that source entry, without marking each child. Creation still walks the selected directory. Directory symlinks listed in the picker are not opened. [`snug._PickerScreen._toggle_mark`](../snug.py), [`snug_core._iter_items`](../snug_core.py), [`snug._is_enterable`](../snug.py), [`snug._PickerScreen._can_enter`](../snug.py).
 
-Filters compare names and filter text in NFC form, ignoring case. Selected paths keep their original spelling. [snug.py:950](../snug.py#L950), [snug.py:1188](../snug.py#L1188), [snug.py:1225](../snug.py#L1225).
+Filters compare names and filter text in NFC form, ignoring case. Selected paths keep their original spelling. [`snug._PickerScreen._visible`](../snug.py), [`snug._PickerScreen._toggle_mark`](../snug.py), [`snug._PickerScreen._confirm_single_target`](../snug.py).
 
 ### Archive members
 
-Members are exact archive names, as with CLI `--member`. Selecting a directory member does not select its descendants. [snug.py:2310](../snug.py#L2310), [snug.py:2701](../snug.py#L2701), [snug.py:3546](../snug.py#L3546), [snug_core.py:819](../snug_core.py#L819).
+Members are exact archive names, as with CLI `--member`. Selecting a directory member does not select its descendants. [`snug._menu_selected_members`](../snug.py), [`snug._menu_extract`](../snug.py), [`snug._cmd_extract`](../snug.py), [`snug_core._selected`](../snug_core.py).
 
 | Keys | Action | Code |
 |---|---|---|
-| Up, Down | Move between member and action rows. | [snug.py:2384](../snug.py#L2384) |
-| Space | Toggle the highlighted member; action rows are unchanged. | [snug.py:2393](../snug.py#L2393) |
-| Enter, shown single-key shortcut | Activate that member or action row. | [snug.py:2391](../snug.py#L2391), [snug.py:2396](../snug.py#L2396) |
-| a, n | Mark all members, or clear all marks. | [snug.py:2374](../snug.py#L2374) |
-| Tab, r | Use the selection. An empty selection stays on this screen. | [snug.py:2389](../snug.py#L2389), [snug.py:2368](../snug.py#L2368) |
-| Escape, b, q, Q, Ctrl+C | Discard changes and return to extraction options. | [snug.py:114](../snug.py#L114), [snug.py:2361](../snug.py#L2361), [snug.py:2387](../snug.py#L2387) |
+| Up, Down | Move between member and action rows. | [`snug._MembersScreen.handle`](../snug.py) |
+| Space | Toggle the highlighted member; action rows are unchanged. | [`snug._MembersScreen.handle`](../snug.py) |
+| Enter, shown single-key shortcut | Activate that member or action row. | [`snug._MembersScreen.handle`](../snug.py) |
+| a, n | Mark all members, or clear all marks. | [`snug._MembersScreen._activate`](../snug.py) |
+| Tab, r | Use the selection. An empty selection stays on this screen. | [`snug._MembersScreen.handle`](../snug.py), [`snug._MembersScreen._activate`](../snug.py) |
+| Escape, b, q, Q, Ctrl+C | Discard changes and return to extraction options. | [`snug._read_screen_key`](../snug.py), [`snug._MembersScreen._activate`](../snug.py), [`snug._MembersScreen.handle`](../snug.py) |
 
 ### Extraction limits
 
-Limits apply to the current extraction review. Returning from the limits screen with Apply keeps those edits in that review. A new extraction starts with no limits enabled. [snug.py:2663](../snug.py#L2663), [snug.py:2695](../snug.py#L2695), [snug.py:2600](../snug.py#L2600), [snug_core.py:235](../snug_core.py#L235).
+Limits apply to the current extraction review. Returning from the limits screen with Apply keeps those edits in that review. A new extraction starts with no limits enabled. [`snug._ExtractOptions.select_limits`](../snug.py), [`snug._menu_extract`](../snug.py), [`snug._ExtractOptions.limits`](../snug.py), [`snug_core.ExtractionLimits`](../snug_core.py).
 
 | Screen | Keys | Action | Code |
 |---|---|---|---|
-| Limits overview | Up, Down, Enter | Move and activate a row. | [snug.py:2533](../snug.py#L2533) |
-| Limits overview | e, s, f, r | Edit entry count, total bytes, bytes per member, or compression ratio. | [snug.py:2442](../snug.py#L2442), [snug.py:2544](../snug.py#L2544) |
-| Limits overview | Tab, a | Apply edits and return to extraction options. | [snug.py:2541](../snug.py#L2541) |
-| Limits overview | Escape, b, q, Q, Ctrl+C | Discard edits and return to extraction options. | [snug.py:114](../snug.py#L114), [snug.py:2534](../snug.py#L2534) |
-| Limit field | Printable text, Backspace | Append text or erase the last character. | [snug.py:2522](../snug.py#L2522) |
-| Limit field | Enter | Save a valid field value to the overview. Empty keeps the value; none clears it. Apply is still needed. | [snug.py:2505](../snug.py#L2505), [snug.py:2541](../snug.py#L2541) |
-| Limit field | Escape, Ctrl+C | Discard only this field draft and return to the overview. | [snug.py:114](../snug.py#L114), [snug.py:2500](../snug.py#L2500) |
+| Limits overview | Up, Down, Enter | Move and activate a row. | [`snug._LimitsScreen.handle`](../snug.py) |
+| Limits overview | e, s, f, r | Edit entry count, total bytes, bytes per member, or compression ratio. | [`snug._LimitsScreen._FIELDS`](../snug.py), [`snug._LimitsScreen.handle`](../snug.py) |
+| Limits overview | Tab, a | Apply edits and return to extraction options. | [`snug._LimitsScreen.handle`](../snug.py) |
+| Limits overview | Escape, b, q, Q, Ctrl+C | Discard edits and return to extraction options. | [`snug._read_screen_key`](../snug.py), [`snug._LimitsScreen.handle`](../snug.py) |
+| Limit field | Printable text, Backspace | Append text or erase the last character. | [`snug._LimitsScreen._handle_field`](../snug.py) |
+| Limit field | Enter | Save a valid field value to the overview. Empty keeps the value; none clears it. Apply is still needed. | [`snug._LimitsScreen._handle_field`](../snug.py), [`snug._LimitsScreen.handle`](../snug.py) |
+| Limit field | Escape, Ctrl+C | Discard only this field draft and return to the overview. | [`snug._read_screen_key`](../snug.py), [`snug._LimitsScreen._handle_field`](../snug.py) |
 
-Size fields accept decimal K/KB and binary KiB units. Limit fields use a small append-and-backspace editor, rather than the line editor below. While editing a field, b, q and Q are text, not discard shortcuts. [snug_core.py:250](../snug_core.py#L250), [snug.py:2500](../snug.py#L2500), [snug.py:2529](../snug.py#L2529).
+Size fields accept decimal K/KB and binary KiB units. Limit fields use a small append-and-backspace editor, rather than the line editor below. While editing a field, b, q and Q are text, not discard shortcuts. [`snug_core.parse_size`](../snug_core.py), [`snug._LimitsScreen._handle_field`](../snug.py), [`snug._LimitsScreen.handle`](../snug.py).
 
 ### Line prompts and history
 
-TTY line prompts use Snug's editor. Escape and Ctrl+C cancel the current prompt. Ctrl+D on an empty line ends the session with status 0. Cancelling a setting keeps its previous value. Rejected archive paths are prefilled for editing; spaces in that path are preserved. [snug.py:1436](../snug.py#L1436), [snug.py:1681](../snug.py#L1681), [snug.py:2804](../snug.py#L2804), [snug.py:2010](../snug.py#L2010), [snug.py:1788](../snug.py#L1788), [snug.py:1818](../snug.py#L1818).
+TTY line prompts use Snug's editor. Escape and Ctrl+C cancel the current prompt. Ctrl+D on an empty line ends the session with status 0. Cancelling a setting keeps its previous value. Rejected archive paths are prefilled for editing; spaces in that path are preserved. [`snug._LineEditor.handle`](../snug.py), [`snug._prompt`](../snug.py), [`snug._run_menu_handler`](../snug.py), [`snug._CreateOptions.select_output`](../snug.py), [`snug._prompt_manual_archive_path`](../snug.py), [`snug._handle_manual_path`](../snug.py).
 
 | Keys | Action | Code |
 |---|---|---|
-| Printable text, Space | Insert at the cursor. | [snug.py:1501](../snug.py#L1501) |
-| Left, Right | Move the cursor. | [snug.py:1454](../snug.py#L1454) |
-| Home, Ctrl+A; End, Ctrl+E | Move to the start or end. | [snug.py:1456](../snug.py#L1456) |
-| Backspace | Delete before the cursor. | [snug.py:1460](../snug.py#L1460) |
-| Delete, Ctrl+D on a nonempty line | Delete at the cursor. | [snug.py:1463](../snug.py#L1463) |
-| Ctrl+K | Delete from the cursor to the end. | [snug.py:1465](../snug.py#L1465) |
-| Ctrl+U | Delete before the cursor. | [snug.py:1467](../snug.py#L1467) |
-| Ctrl+W | Delete the preceding whitespace and word. | [snug.py:1470](../snug.py#L1470) |
-| Up, Down | Recall history for this prompt kind; Down can restore the current draft. | [snug.py:1486](../snug.py#L1486) |
-| Enter | Submit the line. | [snug.py:1437](../snug.py#L1437) |
-| Escape, Ctrl+C | Cancel the prompt. | [snug.py:1437](../snug.py#L1437), [snug.py:1685](../snug.py#L1685) |
-| Ctrl+D on an empty line | End the session with status 0. | [snug.py:1439](../snug.py#L1439), [snug.py:1681](../snug.py#L1681), [snug.py:2804](../snug.py#L2804) |
-| Tab in the archive path prompt | Browse for one file. | [snug.py:1792](../snug.py#L1792) |
+| Printable text, Space | Insert at the cursor. | [`snug._LineEditor._insert_text`](../snug.py) |
+| Left, Right | Move the cursor. | [`snug._LineEditor._edit_key`](../snug.py) |
+| Home, Ctrl+A; End, Ctrl+E | Move to the start or end. | [`snug._LineEditor._edit_key`](../snug.py) |
+| Backspace | Delete before the cursor. | [`snug._LineEditor._edit_key`](../snug.py) |
+| Delete, Ctrl+D on a nonempty line | Delete at the cursor. | [`snug._LineEditor._edit_key`](../snug.py) |
+| Ctrl+K | Delete from the cursor to the end. | [`snug._LineEditor._edit_key`](../snug.py) |
+| Ctrl+U | Delete before the cursor. | [`snug._LineEditor._edit_key`](../snug.py) |
+| Ctrl+W | Delete the preceding whitespace and word. | [`snug._LineEditor._edit_key`](../snug.py) |
+| Up, Down | Recall history for this prompt kind; Down can restore the current draft. | [`snug._LineEditor._recall_history`](../snug.py) |
+| Enter | Submit the line. | [`snug._LineEditor.handle`](../snug.py) |
+| Escape, Ctrl+C | Cancel the prompt. | [`snug._LineEditor.handle`](../snug.py), [`snug._prompt`](../snug.py) |
+| Ctrl+D on an empty line | End the session with status 0. | [`snug._LineEditor.handle`](../snug.py), [`snug._prompt`](../snug.py), [`snug._run_menu_handler`](../snug.py) |
+| Tab in the archive path prompt | Browse for one file. | [`snug._prompt_manual_archive_path`](../snug.py) |
 
-Submitted nonempty lines are kept in memory by prompt kind for this process. Prompt history is not written to disk. TTY prompts do not use readline history, Ctrl+R reverse search, Ctrl+V quoted insertion, ~/.inputrc bindings, or vi mode. [snug.py:1591](../snug.py#L1591), [snug.py:1640](../snug.py#L1640), [snug.py:1631](../snug.py#L1631), [snug.py:1676](../snug.py#L1676), [snug.py:336](../snug.py#L336), [snug.py:413](../snug.py#L413).
+Submitted nonempty lines are kept in memory by prompt kind for this process. Prompt history is not written to disk. TTY prompts do not use readline history, Ctrl+R reverse search, Ctrl+V quoted insertion, ~/.inputrc bindings, or vi mode. [`snug._PROMPT_HISTORY`](../snug.py), [`snug._edit_line`](../snug.py), [`snug._remember_editor_text`](../snug.py), [`snug._prompt`](../snug.py), [`snug._read_key_unix`](../snug.py), [`snug._decode_simple_char`](../snug.py).
 
 ### Results, errors and interrupts
 
 | Keys | Action | Code |
 |---|---|---|
-| Up, Down | Scroll result and error details one line. | [snug.py:777](../snug.py#L777) |
-| PgUp, PgDn | Scroll one page. | [snug.py:777](../snug.py#L777) |
-| Home, End | Show the first or last page. | [snug.py:777](../snug.py#L777) |
-| Enter, Escape, Ctrl+C | Dismiss a result or error pause and return to the main menu. | [snug.py:777](../snug.py#L777), [snug.py:114](../snug.py#L114), [snug.py:2798](../snug.py#L2798) |
+| Up, Down | Scroll result and error details one line. | [`snug._PauseScreen.handle`](../snug.py) |
+| PgUp, PgDn | Scroll one page. | [`snug._PauseScreen.handle`](../snug.py) |
+| Home, End | Show the first or last page. | [`snug._PauseScreen.handle`](../snug.py) |
+| Enter, Escape, Ctrl+C | Dismiss a result or error pause and return to the main menu. | [`snug._PauseScreen.handle`](../snug.py), [`snug._read_screen_key`](../snug.py), [`snug._run_menu_handler`](../snug.py) |
 
-Create, extract and test results show status and counts before warning details. Error causes and messages wrap; long paths shorten in the middle to keep the end of the filename visible. When details exceed the screen, a reserved row reports the hidden line count and the visible range; the key footer stays on screen at 80×24 and 40×10. [snug.py:2132](../snug.py#L2132), [snug.py:2140](../snug.py#L2140), [snug.py:2148](../snug.py#L2148), [snug.py:663](../snug.py#L663), [snug.py:690](../snug.py#L690), [snug.py:753](../snug.py#L753).
+Create, extract and test results show status and counts before warning details. Error causes and messages wrap; long paths shorten in the middle to keep the end of the filename visible. When details exceed the screen, a reserved row reports the hidden line count and the visible range; the key footer stays on screen at 80×24 and 40×10. [`snug._print_menu_create_result`](../snug.py), [`snug._print_menu_extract_result`](../snug.py), [`snug._print_menu_test_result`](../snug.py), [`snug._tui_middle`](../snug.py), [`snug._tui_wrap`](../snug.py), [`snug._PauseScreen.draw`](../snug.py).
 
-Ctrl+C acts like Escape in option menus, members, limits and line prompts. In either picker it cancels immediately, while Escape clears filtering first. At the main menu Ctrl+C quits with status 130. [snug.py:114](../snug.py#L114), [snug.py:1665](../snug.py#L1665), [snug.py:1075](../snug.py#L1075), [snug.py:1232](../snug.py#L1232), [snug.py:2824](../snug.py#L2824).
+Ctrl+C acts like Escape in option menus, members, limits and line prompts. In either picker it cancels immediately, while Escape clears filtering first. At the main menu Ctrl+C quits with status 130. [`snug._read_screen_key`](../snug.py), [`snug._prompt`](../snug.py), [`snug._PickerScreen.handle`](../snug.py), [`snug._select_sources_arrow`](../snug.py), [`snug._run_menu_choice`](../snug.py).
 
-During TUI create, extract or test, Ctrl+C cancels the operation, shows a result pause and returns to the menu after dismissal. Before create publication, no archive is created and any existing archive is unchanged. If the output changed before cancellation, the pause says the current archive was kept and may already have been published; if its state cannot be verified, it asks you to check the output path. Extraction keeps files already published and removes unfinished staging where possible. Test makes no file changes. A second Ctrl+C during engine cleanup is ignored until cleanup finishes; the previous interrupt handler is then restored. CLI operation interrupts still exit 130. [snug.py:2157](../snug.py#L2157), [snug.py:2169](../snug.py#L2169), [snug.py:2180](../snug.py#L2180), [snug.py:2199](../snug.py#L2199), [snug.py:2217](../snug.py#L2217), [snug.py:4115](../snug.py#L4115).
+During TUI create, extract or test, Ctrl+C cancels the operation, shows a result pause and returns to the menu after dismissal. Before create publication, no archive is created and any existing archive is unchanged. If the output changed before cancellation, the pause says the current archive was kept and may already have been published; if its state cannot be verified, it asks you to check the output path. Extraction keeps files already published and removes unfinished staging where possible. Test makes no file changes. A second Ctrl+C during engine cleanup is ignored until cleanup finishes; the previous interrupt handler is then restored. CLI operation interrupts still exit 130. [`snug._menu_archive_stamp`](../snug.py), [`snug._menu_create_cancel_message`](../snug.py), [`snug._print_menu_cancel`](../snug.py), [`snug._menu_operation_signals`](../snug.py), [`snug._menu_run_operation`](../snug.py), [`snug._run_archive_command`](../snug.py).
 
-TUI progress uses the CLI completion rules: unknown byte totals stay indeterminate until success; skipped work reaches completion without claiming skipped bytes were processed. The progress line fits the screen by terminal cell width. [snug.py:3144](../snug.py#L3144), [snug.py:3013](../snug.py#L3013), [snug.py:3086](../snug.py#L3086).
+TUI progress uses the CLI completion rules: unknown byte totals stay indeterminate until success; skipped work reaches completion without claiming skipped bytes were processed. The progress line fits the screen by terminal cell width. [`snug._TuiProgressDisplay`](../snug.py), [`snug._cli_progress_state`](../snug.py), [`snug._CliProgressDisplay.finish`](../snug.py).
 
-Passwords use the CLI's secure getpass prompt, not this line editor. Ctrl+C at that prompt can still end the session with status 130. Source enumeration before creation can be cancelled with Escape, q, Q or Ctrl+C. [snug.py:1866](../snug.py#L1866), [snug.py:2846](../snug.py#L2846), [snug.py:1362](../snug.py#L1362).
+Passwords use the CLI's secure getpass prompt, not this line editor. Ctrl+C at that prompt can still end the session with status 130. Source enumeration before creation can be cancelled with Escape, q, Q or Ctrl+C. [`snug._menu_password`](../snug.py), [`snug._interactive_menu`](../snug.py), [`snug._interactive_enumerate`](../snug.py).
 
-Extraction is transactional per regular file. Files are staged and published after decoding succeeds. A later publication failure can leave earlier files, directories or links in place. There is no whole-archive rollback. [snug_core.py:1198](../snug_core.py#L1198), [snug_core.py:2409](../snug_core.py#L2409).
+Extraction is transactional per regular file. Files are staged and published after decoding succeeds. A later publication failure can leave earlier files, directories or links in place. There is no whole-archive rollback. [`snug_core.SafeOutputFile`](../snug_core.py), [`snug_core.ArchiveEngine.extract`](../snug_core.py).
 
 ### Piped and non-TTY input
 
-With no arguments, Snug requires both standard input and standard output to be terminals. If either stream is piped, redirected or otherwise non-TTY, Snug prints command-line help and exits with status 1 without starting the menu. Use an explicit CLI command for non-interactive operation. [snug.py:4143](../snug.py#L4143), [snug.py:2864](../snug.py#L2864).
+With no arguments, Snug requires both standard input and standard output to be terminals. If either stream is piped, redirected or otherwise non-TTY, Snug prints command-line help and exits with status 1 without starting the menu. Use an explicit CLI command for non-interactive operation. [`snug.main`](../snug.py), [`snug._launch_interactive`](../snug.py).
 
 ## Paths inserted by terminals
 
@@ -215,11 +215,11 @@ Snug streams large regular-file payloads and supports ZIP64. In a terminal, CLI 
 
 CLI progress uses stderr's terminal width. It drops speed below 80 columns, ETA or elapsed time below 60, and the bar below 40. Fields also drop when the counter needs more space. Narrow layouts shorten units and operation names to retain the counter. Member names are shortened by terminal cell width. Non-terminal stderr receives only the final progress line. `-q` suppresses progress.
 
-If an input is omitted because of an error, Snug warns on stderr with its path and cause, even with `-q`. It prints the first 20 accidental skips and a count of any remaining skips. A published partial archive returns status 5, including when stderr is closed. The final warning gives the included and skipped input counts. [snug.py:2097](../snug.py#L2097), [snug.py:3490](../snug.py#L3490), [snug.py:3531](../snug.py#L3531).
+If an input is omitted because of an error, Snug warns on stderr with its path and cause, even with `-q`. It prints the first 20 accidental skips and a count of any remaining skips. A published partial archive returns status 5, including when stderr is closed. The final warning gives the included and skipped input counts. [`snug._print_create_skips`](../snug.py), [`snug._emit_cli_create_warning`](../snug.py), [`snug._cmd_create`](../snug.py).
 
-An accidental skip prevents replacement of an existing archive, including with `--force`. Snug discards its temporary file, preserves the existing archive, and returns status 2. If no inputs could be included because of errors, Snug returns status 2 and publishes no archive. Some backends abort on input read errors instead of continuing with a partial archive. [snug_core.py:2365](../snug_core.py#L2365), [snug.py:4112](../snug.py#L4112).
+An accidental skip prevents replacement of an existing archive, including with `--force`. Snug discards its temporary file, preserves the existing archive, and returns status 2. If no inputs could be included because of errors, Snug returns status 2 and publishes no archive. Some backends abort on input read errors instead of continuing with a partial archive. [`snug_core.ArchiveEngine.create`](../snug_core.py), [`snug._report_cli_archive_error`](../snug.py).
 
-Intentional omissions keep status 0. These include `--symlinks skip`, unsupported source types, and duplicate names that refer to the same real file. Different files with the same archive name cause an accidental skip. If file identity cannot be determined, Snug keeps the existing silent deduplication behavior. [snug_core.py:944](../snug_core.py#L944), [snug.py:3536](../snug.py#L3536).
+Intentional omissions keep status 0. These include `--symlinks skip`, unsupported source types, and duplicate names that refer to the same real file. Different files with the same archive name cause an accidental skip. If file identity cannot be determined, Snug keeps the existing silent deduplication behavior. [`snug_core._iter_items`](../snug_core.py), [`snug._cmd_create`](../snug.py).
 
 ## Extract archives
 
@@ -233,7 +233,7 @@ snug extract image.iso -C image-files/ --symlinks skip
 
 The default destination is the current directory. Regular files replace existing file/link targets only after their payloads succeed; a regular-file member cannot replace a conflicting directory. Prefer a new destination or use `--no-overwrite` when existing content must be retained.
 
-TAR hardlink targets must exist among earlier archive members. A missing or later target is a corrupt archive and returns exit 2 before the destination is created. The check uses the full archive list and the extractor's name cleaning. If a selected link's target exists but is excluded by member selection or removed by `--strip-components`, Snug skips the link with a stderr warning naming both paths. The warning remains visible with `-q`, and exit stays 0. [Hardlink validation](../snug_core.py#L1083), [selection and strip handling](../snug_core.py#L1095), [warning output](../snug.py#L3558).
+TAR hardlink targets must exist among earlier archive members. A missing or later target is a corrupt archive and returns exit 2 before the destination is created. The check uses the full archive list and the extractor's name cleaning. If a selected link's target exists but is excluded by member selection or removed by `--strip-components`, Snug skips the link with a stderr warning naming both paths. The warning remains visible with `-q`, and exit stays 0. [`snug_core._validate_tar_hardlinks`](../snug_core.py), [`snug_core._omitted_hardlink_warnings`](../snug_core.py), [`snug._cmd_extract`](../snug.py).
 
 Snug extracts regular files into temporary sibling files and commits each completed file atomically where supported. This prevents incomplete regular files from appearing at their final paths. Publication starts after decoding and archive closure succeed. A later commit failure can leave earlier completed files, directories, or links in place; extraction has no whole-operation rollback. See [Security](security.md#temporary-files-and-backend-authority) for filesystem and interruption limits.
 
@@ -324,7 +324,7 @@ snug test notes.txt.xz --quiet
 
 Success reports entry/file counts, decoded size, and `Archive is OK.` Failures identify the member when available and report the decoder or validation error. `--quiet` suppresses progress and the success summary. CLI progress for unknown totals stays indeterminate until decoding finishes. Unsafe member structures are rejected before payload testing.
 
-TAR hardlinks are checked against earlier archive members before payload testing. A missing or later target fails with exit 2 and advice to obtain a complete copy. `list` and `info` can still inspect these archives. [Test preflight](../snug_core.py#L2293), [diagnostic inspection](../snug_core.py#L2258).
+TAR hardlinks are checked against earlier archive members before payload testing. A missing or later target fails with exit 2 and advice to obtain a complete copy. `list` and `info` can still inspect these archives. [`snug_core.ArchiveEngine.test`](../snug_core.py), [`snug_core.ArchiveEngine.inspect`](../snug_core.py).
 
 Testing verifies only what the format and decoder can establish. Plain TAR and other formats without payload checksums cannot detect every content change, and a successful test is neither an authenticity check nor a malware scan. `test` does not recursively test archives stored as members.
 
@@ -387,8 +387,8 @@ Checks report the latest stable release; only `snug update` requests installatio
 | `2` | Invalid CLI arguments, an archive/format/I/O error, or unhealthy required components reported by `doctor`. |
 | `3` | Extraction or integrity testing rejected an unsafe archive. |
 | `4` | An explicit extraction resource limit was exceeded. |
-| `5` | An archive was created but is incomplete because inputs were skipped due to errors. [snug.py:3535](../snug.py#L3535). |
-| `130` | CLI command interrupted. TUI main-menu and secure-password interruptions can exit with 130. Ctrl+C during TUI create, extract, or test shows a cancellation pause and returns to the menu. [snug.py:2232](../snug.py#L2232), [snug.py:2833](../snug.py#L2833), [snug.py:2860](../snug.py#L2860). |
+| `5` | An archive was created but is incomplete because inputs were skipped due to errors. [`snug._cmd_create`](../snug.py). |
+| `130` | CLI command interrupted. TUI main-menu and secure-password interruptions can exit with 130. Ctrl+C during TUI create, extract, or test shows a cancellation pause and returns to the menu. [`snug._menu_run_operation`](../snug.py), [`snug._run_menu_choice`](../snug.py), [`snug._interactive_menu`](../snug.py). |
 
 Archive command errors start with `error:` on stderr. They identify the archive and the file or member when available. They state the cause and give a next step where one is clear. Interrupted CLI operations return status 130. Active progress ends before an error or interruption message.
 

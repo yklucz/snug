@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Security fixes target the current maintained release and `main`. This checkout identifies itself as Snug `1.8.0`; older releases may need an update before a fix can be applied.
+Security fixes target the current maintained release and `main`. This checkout identifies itself as Snug `1.10.0`; older releases may need an update before a fix can be applied.
 
 ## Reporting a vulnerability
 
