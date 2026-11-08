@@ -1377,7 +1377,8 @@ def _extract_entry(ctx: _ExtractContext, entry: ArchiveEntry, chunks=None,
     if entry.is_symlink and ctx.symlinks == "skip":
         ctx.report.skipped.append(entry.name)
         return
-    _prepare_target(ctx.dest_real, target)
+    if entry.is_dir or entry.is_symlink or entry.is_hardlink or entry.is_special or hardlink is not None:
+        _prepare_target(ctx.dest_real, target)
     if entry.is_dir:
         _extract_directory(ctx, entry, target)
     elif entry.is_symlink:
@@ -2155,9 +2156,10 @@ class NativeBackend:
         with tarfile.open(archive_path, "r:*") as tf:
             members = [m for m in tf.getmembers() if _selected(m.name, ctx.members)]
             for member in members:
-                _resolve_member(ctx.dest_real, member.name, ctx.strip)
+                # Direct backend callers also need validation before any writes.
+                _clean_parts(member.name)
                 if member.islnk():
-                    _resolve_member(ctx.dest_real, member.linkname, ctx.strip)
+                    _clean_parts(member.linkname)
             total_bytes = sum(m.size for m in members if m.isfile())
             ctx.progress.start(total_bytes, len(members))
 
@@ -2168,6 +2170,9 @@ class NativeBackend:
 
     def _extract_tar_member(self, tf, member: tarfile.TarInfo,
                             ctx: _ExtractContext) -> None:
+        if member.isfile():
+            self._extract_tar_file(tf, member, ctx)
+            return
         target = _resolve_member(ctx.dest_real, member.name, ctx.strip)
         if target is None:
             return
@@ -2180,9 +2185,6 @@ class NativeBackend:
             return
         if member.islnk():
             self._extract_tar_hardlink(member, target, ctx)
-            return
-        if member.isfile():
-            self._extract_tar_file(tf, member, target, ctx)
             return
         ctx.report.skipped.append(member.name)
 
@@ -2206,7 +2208,7 @@ class NativeBackend:
         _extract_entry(ctx, _tar_entry(member), hardlink=member.linkname)
 
     @staticmethod
-    def _extract_tar_file(tf, member, target, ctx: _ExtractContext) -> None:
+    def _extract_tar_file(tf, member, ctx: _ExtractContext) -> None:
         def chunks():
             src = tf.extractfile(member)
             if src is None:
