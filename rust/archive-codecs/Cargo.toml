@@ -1,0 +1,11 @@
+[package]
+name = "snug-archive-codecs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.93"
+publish = false
+
+[dependencies]
+getrandom = "0.4"
+libc = "0.2"
+sevenz-rust2 = { version = "0.27", default-features = false, features = ["aes256", "bzip2", "compress", "deflate", "ppmd", "lz4", "zstd"] }

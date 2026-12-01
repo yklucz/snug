@@ -1,0 +1,25 @@
+usage: snug extract [-h] [-C DIR] [-m MEMBER] [--strip-components N]
+                    [--no-overwrite] [--no-metadata] [--symlinks {store,skip}]
+                    [-q] [--max-files N] [--max-size SIZE]
+                    [--max-file-size SIZE] [--max-ratio RATIO] [--password |
+                    --password-file FILE]
+                    archive
+
+positional arguments:
+  archive               archive to extract
+
+options:
+  -h, --help            show this help message and exit
+  -C, --directory DIR   destination directory (default: .)
+  -m, --member MEMBER   extract only this member (repeatable)
+  --strip-components N  drop N leading path components
+  --no-overwrite        leave existing files untouched
+  --no-metadata         do not restore permissions / timestamps
+  --symlinks {store,skip}
+  -q, --quiet
+  --max-files N         maximum selected entry count
+  --max-size SIZE       maximum decoded bytes (K/KB decimal, KiB binary)
+  --max-file-size SIZE  maximum decoded bytes per member
+  --max-ratio RATIO     maximum ratio when reliable member sizes exist
+  --password            securely prompt for a password
+  --password-file FILE  read a UTF-8 password from a file

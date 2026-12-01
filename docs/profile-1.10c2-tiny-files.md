@@ -92,7 +92,7 @@ The raw profiles, benchmark harness, frozen modules, source files, archives, and
 
 Current source references locate the corresponding operations. The measurements above refer to frozen commit `4f77a2b`.
 
-- [Path cleaning](../snug_core.py#L704), [member resolution](../snug_core.py#L734), and [target preparation](../snug_core.py#L748).
-- [SafeOutputFile construction](../snug_core.py#L1207), [sealing](../snug_core.py#L1255), [publication](../snug_core.py#L1269), and [cleanup](../snug_core.py#L1298).
-- [Regular-file extraction](../snug_core.py#L1408), [TAR writing](../snug_core.py#L1633), and [TAR extraction](../snug_core.py#L1845).
-- [Source collection](../snug_core.py#L2317), [archive creation](../snug_core.py#L2325), and [archive extraction](../snug_core.py#L2409).
+- [Path cleaning](https://github.com/yklucz/snug/blob/4f77a2b/snug_core.py#L704), [member resolution](https://github.com/yklucz/snug/blob/4f77a2b/snug_core.py#L734), and [target preparation](https://github.com/yklucz/snug/blob/4f77a2b/snug_core.py#L748).
+- [SafeOutputFile construction](https://github.com/yklucz/snug/blob/4f77a2b/snug_core.py#L1207), [sealing](https://github.com/yklucz/snug/blob/4f77a2b/snug_core.py#L1255), [publication](https://github.com/yklucz/snug/blob/4f77a2b/snug_core.py#L1269), and [cleanup](https://github.com/yklucz/snug/blob/4f77a2b/snug_core.py#L1298).
+- [Regular-file extraction](https://github.com/yklucz/snug/blob/4f77a2b/snug_core.py#L1408), [TAR writing](https://github.com/yklucz/snug/blob/4f77a2b/snug_core.py#L1633), and [TAR extraction](https://github.com/yklucz/snug/blob/4f77a2b/snug_core.py#L1845).
+- [Source collection](https://github.com/yklucz/snug/blob/4f77a2b/snug_core.py#L2317), [archive creation](https://github.com/yklucz/snug/blob/4f77a2b/snug_core.py#L2325), and [archive extraction](https://github.com/yklucz/snug/blob/4f77a2b/snug_core.py#L2409).

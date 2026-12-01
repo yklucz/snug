@@ -1,0 +1,12 @@
+path              : rust/fixtures/native.tar
+format            : tar
+backend           : native
+archive_size      : 10.0 KB
+entries           : 2
+files             : 2
+directories       : 0
+symlinks          : 0
+uncompressed_size : 11 B
+can_extract       : yes
+can_create        : yes
+encrypted         : no

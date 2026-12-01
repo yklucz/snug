@@ -1,0 +1,11 @@
+[package]
+name = "snug-tui"
+version = "1.10.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+libc = "0.2"
+unicode-general-category = "1"
+unicode-normalization = "0.1"
+unicode-width = "0.2"

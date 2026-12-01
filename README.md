@@ -1,6 +1,6 @@
 # Snug
 
-A lightweight Python CLI archive manager for macOS and Linux, with explicit commands and an interactive terminal interface.
+A Rust archive manager for macOS and Linux with a command line and an interactive terminal menu.
 
 Windows development is maintained separately on the [`windows` branch](https://github.com/yklucz/snug/tree/windows).
 
@@ -12,9 +12,11 @@ Platform priority is macOS on Apple Silicon, then Linux.
 
 ## Install
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/yklucz/snug/main/install.sh | bash
+```sh
+cargo install --path rust/app --locked
 ```
+
+Build from the repository root with stable Rust and a system libarchive development package. Managed installation is available when a release supplies a native binary for your platform. [Installation](docs/installation.md)
 
 ## Usage
 
@@ -50,7 +52,7 @@ See [Supported formats](docs/supported-formats.md) for creation support, backend
 - [Architecture](docs/architecture.md)
 - [Security](docs/security.md)
 - [Development](docs/development.md)
-- [Runtime management](docs/runtime.md)
+- [Runtime](docs/runtime.md)
 - [Updates](docs/updates.md)
 - [Troubleshooting](docs/troubleshooting.md)
 

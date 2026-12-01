@@ -1,0 +1,7 @@
+bin.name = "snug"
+args = ["test", "tests/fixtures/test_read_format_zip_ppmd8.zipx", "-q"]
+env.add.NO_COLOR = "1"
+env.add.SNUG_NO_UPDATE_CHECK = "1"
+env.add.TZ = "UTC0"
+status.code = 0
+fs.sandbox = true

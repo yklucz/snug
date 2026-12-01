@@ -1,0 +1,7 @@
+usage: snug update [-h] [--check | --enable-checks | --disable-checks]
+
+options:
+  -h, --help        show this help message and exit
+  --check           check for a newer stable release
+  --enable-checks   enable daily automatic checks
+  --disable-checks  disable automatic checks

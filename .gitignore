@@ -15,6 +15,7 @@ coverage.xml
 htmlcov/
 
 # Local environments and build outputs (keep dependency lock files public)
+/target/
 .venv/
 venv/
 env/

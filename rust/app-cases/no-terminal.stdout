@@ -1,0 +1,20 @@
+usage: snug [-h] [--version]
+            {create,extract,list,info,test,doctor,formats,update} ...
+
+Create, inspect and extract archives with live speed and ETA. Run without
+arguments for an interactive menu.
+
+positional arguments:
+  {create,extract,list,info,test,doctor,formats,update}
+    create              create an archive
+    extract             extract an archive
+    list                list archive contents
+    info                show archive summary
+    test                verify archive payload integrity
+    doctor              report offline installation health
+    formats             show installed archive capabilities
+    update              check for releases or update a managed installation
+
+options:
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit

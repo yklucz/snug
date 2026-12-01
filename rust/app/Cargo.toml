@@ -1,0 +1,31 @@
+[package]
+name = "snug"
+version = "1.10.0"
+edition = "2024"
+rust-version = "1.93"
+publish = false
+description = "Snug archive manager for macOS and Linux"
+license = "MIT"
+
+[[bin]]
+name = "snug"
+path = "src/main.rs"
+
+[dependencies]
+bzip2 = "0.6"
+clap = "4"
+flate2 = "1"
+libc = "0.2"
+lzma-rust2 = "0.25"
+serde_json = "1"
+signal-hook = "0.3"
+snug-archive-codecs = { path = "../archive-codecs" }
+snug-tui = { path = "../tui" }
+snug-updater = { path = "../updater" }
+tar = "0.4"
+tempfile = "3"
+unicode-width = "0.2"
+zip = { version = "8.6", default-features = false, features = ["deflate", "bzip2", "lzma", "zstd"] }
+
+[dev-dependencies]
+sha2 = "0.10"
