@@ -1,0 +1,25 @@
+{"name": "version", "args": ["--version"], "env": {"SNUG_NO_UPDATE_CHECK": "1", "NO_COLOR": "1", "TZ": "UTC0"}}
+{"name": "help", "args": ["--help"], "env": {"SNUG_NO_UPDATE_CHECK": "1", "NO_COLOR": "1", "TZ": "UTC0"}}
+{"name": "unknown-command", "args": ["unknown"], "env": {"SNUG_NO_UPDATE_CHECK": "1", "NO_COLOR": "1", "TZ": "UTC0"}}
+{"name": "missing-archive", "args": ["list", "absent.zip"], "env": {"SNUG_NO_UPDATE_CHECK": "1", "NO_COLOR": "1", "TZ": "UTC0"}}
+{"name": "zero-entry-limit", "args": ["extract", "rust/fixtures/native.zip", "--max-files", "0"], "env": {"SNUG_NO_UPDATE_CHECK": "1", "NO_COLOR": "1", "TZ": "UTC0"}}
+{"name": "list-zip", "args": ["list", "-v", "rust/fixtures/native.zip"], "env": {"SNUG_NO_UPDATE_CHECK": "1", "NO_COLOR": "1", "TZ": "UTC0"}}
+{"name": "inspect-tar", "args": ["info", "rust/fixtures/native.tar"], "env": {"SNUG_NO_UPDATE_CHECK": "1", "NO_COLOR": "1", "TZ": "UTC0"}}
+{"name": "list-gzip", "args": ["list", "rust/fixtures/single.txt.gz"], "env": {"SNUG_NO_UPDATE_CHECK": "1", "NO_COLOR": "1", "TZ": "UTC0"}}
+{"name": "verify-zip", "args": ["test", "rust/fixtures/native.zip", "-q"], "env": {"SNUG_NO_UPDATE_CHECK": "1", "NO_COLOR": "1", "TZ": "UTC0"}}
+{"name": "verify-tar", "args": ["test", "rust/fixtures/native.tar", "-q"], "env": {"SNUG_NO_UPDATE_CHECK": "1", "NO_COLOR": "1", "TZ": "UTC0"}}
+{"name": "verify-gzip", "args": ["test", "rust/fixtures/single.txt.gz", "-q"], "env": {"SNUG_NO_UPDATE_CHECK": "1", "NO_COLOR": "1", "TZ": "UTC0"}}
+{"name": "broken-zip", "args": ["test", "rust/fixtures/broken.zip"], "env": {"SNUG_NO_UPDATE_CHECK": "1", "NO_COLOR": "1", "TZ": "UTC0"}}
+{"name": "extract-zip", "args": ["extract", "rust/fixtures/native.zip", "-C", "output", "--strip-components", "1", "-q"], "env": {"SNUG_NO_UPDATE_CHECK": "1", "NO_COLOR": "1", "TZ": "UTC0"}}
+{"name": "extract-tar-selected", "args": ["extract", "rust/fixtures/native.tar", "-C", "output", "--member", "folder/hello.txt", "-q"], "env": {"SNUG_NO_UPDATE_CHECK": "1", "NO_COLOR": "1", "TZ": "UTC0"}}
+{"name": "extract-gzip", "args": ["extract", "rust/fixtures/single.txt.gz", "-C", "output", "-q"], "env": {"SNUG_NO_UPDATE_CHECK": "1", "NO_COLOR": "1", "TZ": "UTC0"}}
+{"name": "limit-zip", "args": ["extract", "rust/fixtures/native.zip", "-C", "output", "--max-files", "1", "-q"], "env": {"SNUG_NO_UPDATE_CHECK": "1", "NO_COLOR": "1", "TZ": "UTC0"}}
+{"name": "list-7z", "args": ["list", "tests/fixtures/test_read_format_7zip_lzma1_2.7z"], "env": {"SNUG_NO_UPDATE_CHECK": "1", "NO_COLOR": "1", "TZ": "UTC0"}}
+{"name": "verify-7z", "args": ["test", "tests/fixtures/test_read_format_7zip_lzma1_2.7z", "-q"], "env": {"SNUG_NO_UPDATE_CHECK": "1", "NO_COLOR": "1", "TZ": "UTC0"}}
+{"name": "verify-rar5", "args": ["test", "tests/fixtures/test_read_format_rar5_compressed.rar", "-q"], "env": {"SNUG_NO_UPDATE_CHECK": "1", "NO_COLOR": "1", "TZ": "UTC0"}}
+{"name": "verify-cab", "args": ["test", "tests/fixtures/test_read_format_cab_1.cab", "-q"], "env": {"SNUG_NO_UPDATE_CHECK": "1", "NO_COLOR": "1", "TZ": "UTC0"}}
+{"name": "verify-zipx", "args": ["test", "tests/fixtures/test_read_format_zip_ppmd8.zipx", "-q"], "env": {"SNUG_NO_UPDATE_CHECK": "1", "NO_COLOR": "1", "TZ": "UTC0"}}
+{"name": "no-terminal", "args": [], "env": {"SNUG_NO_UPDATE_CHECK": "1", "NO_COLOR": "1", "TZ": "UTC0"}}
+{"name": "extract-no-overwrite", "args": ["extract", "rust/fixtures/native.zip", "-C", "output", "--strip-components", "1", "--no-overwrite", "-q"], "files": {"output/hello.txt": "existing\n"}, "env": {"SNUG_NO_UPDATE_CHECK": "1", "NO_COLOR": "1", "TZ": "UTC0"}}
+{"name": "extract-help", "args": ["extract", "--help"], "env": {"SNUG_NO_UPDATE_CHECK": "1", "NO_COLOR": "1", "TZ": "UTC0"}}
+{"name": "create-missing-input", "args": ["create", "result.zip", "absent.txt", "-q"], "env": {"SNUG_NO_UPDATE_CHECK": "1", "NO_COLOR": "1", "TZ": "UTC0"}}

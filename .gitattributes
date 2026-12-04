@@ -9,3 +9,17 @@ tests/fixtures/*.warc binary
 tests/fixtures/*.xar binary
 tests/fixtures/*.zip binary
 tests/fixtures/*.zipx binary
+
+# Preserve frozen archive inputs used by Rust Anything replay.
+rust/app-cases/files/tests/fixtures/*.7z binary
+rust/app-cases/files/tests/fixtures/*.cab binary
+rust/app-cases/files/tests/fixtures/*.iso binary
+rust/app-cases/files/tests/fixtures/*.lzh binary
+rust/app-cases/files/tests/fixtures/*.rar binary
+rust/app-cases/files/tests/fixtures/*.rpm binary
+rust/app-cases/files/tests/fixtures/*.warc binary
+rust/app-cases/files/tests/fixtures/*.xar binary
+rust/app-cases/files/tests/fixtures/*.zip binary
+rust/app-cases/files/tests/fixtures/*.zipx binary
+rust/app-cases/files/rust/fixtures/** binary
+rust/fixtures/** binary

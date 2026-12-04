@@ -1,0 +1,10 @@
+usage: snug test [-h] [-q] [--password | --password-file FILE] archive
+
+positional arguments:
+  archive
+
+options:
+  -h, --help            show this help message and exit
+  -q, --quiet
+  --password            securely prompt for a password
+  --password-file FILE  read a UTF-8 password from a file

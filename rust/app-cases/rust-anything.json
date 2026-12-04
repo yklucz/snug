@@ -1,0 +1,39 @@
+{
+  "schema": "rust-anything/app-cases@1",
+  "name": "snug",
+  "run": [
+    "target/debug/snug"
+  ],
+  "timeout_secs": 10,
+  "fresh": [
+    "rust/fixtures",
+    "tests/fixtures"
+  ],
+  "recorded": [
+    "version",
+    "help",
+    "unknown-command",
+    "missing-archive",
+    "zero-entry-limit",
+    "list-zip",
+    "inspect-tar",
+    "list-gzip",
+    "verify-zip",
+    "verify-tar",
+    "verify-gzip",
+    "broken-zip",
+    "extract-zip",
+    "extract-tar-selected",
+    "extract-gzip",
+    "limit-zip",
+    "list-7z",
+    "verify-7z",
+    "verify-rar5",
+    "verify-cab",
+    "verify-zipx",
+    "no-terminal",
+    "extract-no-overwrite",
+    "extract-help",
+    "create-missing-input"
+  ]
+}

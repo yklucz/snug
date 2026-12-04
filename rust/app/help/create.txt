@@ -1,0 +1,23 @@
+usage: snug create [-h]
+                   [-f {zip,zipx,tar,tar.gz,tar.bz2,tar.xz,7z,rar,rar5,gz,bz2,xz,lzma,cab,iso,cpio,ar,xar,lha,lzh,warc,rpm,deb}]
+                   [-r ROOT] [-l {0,1,2,3,4,5,6,7,8,9}]
+                   [--symlinks {store,follow,skip}] [--force] [-q]
+                   [--password | --password-file FILE]
+                   archive sources [sources ...]
+
+positional arguments:
+  archive               path of the archive to write
+  sources               files and/or directories to add
+
+options:
+  -h, --help            show this help message and exit
+  -f, --format {zip,zipx,tar,tar.gz,tar.bz2,tar.xz,7z,rar,rar5,gz,bz2,xz,lzma,cab,iso,cpio,ar,xar,lha,lzh,warc,rpm,deb}
+                        force the archive format
+  -r, --root ROOT       store paths relative to this directory
+  -l, --level {0,1,2,3,4,5,6,7,8,9}
+                        compression level (0-9)
+  --symlinks {store,follow,skip}
+  --force               replace an existing archive
+  -q, --quiet           suppress progress and summary output
+  --password            securely prompt for a password
+  --password-file FILE  read a UTF-8 password from a file

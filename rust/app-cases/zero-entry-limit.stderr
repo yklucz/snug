@@ -1,0 +1,1 @@
+error: archive 'rust/fixtures/native.zip': archive contains 2 selected entries; limit is 0; extract fewer members or adjust --max-files

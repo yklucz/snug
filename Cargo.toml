@@ -1,0 +1,10 @@
+[workspace]
+members = [
+    "rust/app",
+    "rust/archive-codecs",
+    "rust/packaging",
+    "rust/tui",
+    "rust/updater",
+]
+default-members = ["rust/app"]
+resolver = "3"
