@@ -412,9 +412,15 @@ unsafe fn read_entry(raw: *mut ffi::Entry) -> Result<Entry, CodecError> {
         compressed_size: None,
         kind,
         link_target: hardlink.or(symlink),
-        mode: Some(mode.into()),
+        mode: Some(widen_mode(mode)),
         mtime,
     })
+}
+
+// macOS uses u16 for mode_t, whereas the supported Linux targets use u32.
+#[cfg_attr(target_os = "linux", expect(clippy::useless_conversion))]
+fn widen_mode(mode: mode_t) -> u32 {
+    mode.into()
 }
 
 struct WriteHandle(NonNull<ffi::Archive>);
@@ -499,7 +505,7 @@ impl WriteEntry {
         // SAFETY: ptr is owned by raw. The entry setters copy both C strings.
         unsafe {
             ffi::archive_entry_set_pathname(ptr, name.as_ptr());
-            ffi::archive_entry_set_filetype(ptr, kind.into());
+            ffi::archive_entry_set_filetype(ptr, widen_mode(kind));
             ffi::archive_entry_set_perm(ptr, (entry.mode.unwrap_or(0o644) & 0o7777) as mode_t);
             ffi::archive_entry_set_size(ptr, size);
             if let Some(time) = entry.mtime.filter(|time| time.is_finite()) {
