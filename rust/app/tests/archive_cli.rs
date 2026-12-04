@@ -363,6 +363,7 @@ fn sparse_tar_uses_logical_size_for_extraction_and_limits() {
         ])
         .unwrap();
     let mut header = tar::Header::new_ustar();
+    header.set_entry_type(tar::EntryType::Regular);
     header.set_mode(0o644);
     header.set_size(6);
     writer
